@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-theme="carbon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rallyd — Score every rally. Track every stat.</title>
+  <meta name="description" content="The racket sports app built for your Apple Watch. Score tennis, padel, badminton, squash and pickleball — then see who's really winning.">
+  <meta name="theme-color" content="#0A0A0A" id="metaTheme">
+  <meta property="og:title" content="Rallyd — Score every rally. Track every stat.">
+  <meta property="og:description" content="The racket sports app built for your Apple Watch. Score tennis, padel, badminton, squash and pickleball — then see who's really winning.">
+  <meta property="og:image" content="https://rallyd.app/assets/og.png">
+  <meta property="og:url" content="https://rallyd.app/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <script>
+    try{var t=localStorage.getItem('rallyd-theme');if(t==='plasma'||t==='clay'||t==='carbon'){document.documentElement.dataset.theme=t}}catch(e){}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Geist:wght@500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top" aria-label="Rallyd — back to top">
+        <img class="nav__logo" src="assets/AppIcon-lime-1024.png" alt="Rallyd logo" width="34" height="34">
+        <span class="nav__word">RALLYD</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#sports">Features</a>
+        <a href="#watch">Watch</a>
+        <a href="#stats">Stats</a>
+        <a href="#compete">Compete</a>
+        <a href="#founders">Founders</a>
+      </nav>
+      <div class="nav__right">
+        <div class="theme-dots" role="group" aria-label="Colour theme">
+          <button class="theme-dot theme-dot--carbon" data-set-theme="carbon" aria-label="Carbon theme (dark + lime)" aria-pressed="true" title="Carbon"></button>
+          <button class="theme-dot theme-dot--plasma" data-set-theme="plasma" aria-label="Plasma theme (dark + pink)" aria-pressed="false" title="Plasma"></button>
+          <button class="theme-dot theme-dot--clay" data-set-theme="clay" aria-label="Clay theme (light + terracotta)" aria-pressed="false" title="Clay"></button>
+        </div>
+        <a class="btn btn--pill" href="https://forms.gle/pp6Dbv9s7a9PHV718">Join the beta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="court" aria-hidden="true"></canvas>
+      <div class="orb orb--1" aria-hidden="true"></div>
+      <div class="orb orb--2" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="hero__kicker mono">iPhone + Apple Watch · 5 sports</p>
+          <h1 class="hero__title">
+            <span class="w" style="--i:0">Score</span>
+            <span class="w" style="--i:1">every</span>
+            <span class="w w--a" style="--i:2">rally.</span><br>
+            <span class="w" style="--i:3">Track</span>
+            <span class="w" style="--i:4">every</span>
+            <span class="w w--a" style="--i:5">stat.</span>
+          </h1>
+          <p class="hero__sub">The racket sports app built for your Apple&nbsp;Watch. Score tennis, padel, badminton, squash and pickleball — then see who's really winning.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="https://forms.gle/pp6Dbv9s7a9PHV718">Join the beta — it's free</a>
+            <a class="btn btn--ghost" href="#watch">See how it works</a>
+          </div>
+        </div>
+        <div class="hero__watch" aria-label="Apple Watch showing a live Rallyd doubles match">
+          <div class="watch" id="heroWatch">
+            <div class="watch__crown" aria-hidden="true"></div>
+            <div class="watch__btn" aria-hidden="true"></div>
+            <div class="watch__screen" id="heroScreen">
+              <div class="watch__banner" id="wBanner" hidden>MATCH POINT</div>
+              <div class="watch__quads">
+                <div class="quad quad--you" id="qYou"><span class="quad__name">YOU</span></div>
+                <div class="quad quad--opp1" id="qOpp1"><span class="quad__name">LEO</span></div>
+                <div class="quad quad--partner" id="qPartner"><span class="quad__name">SAM</span></div>
+                <div class="quad quad--opp2" id="qOpp2"><span class="quad__name">MIA</span></div>
+              </div>
+              <div class="watch__score" id="wScore">40 – 30</div>
+              <div class="watch__games mono" id="wGames">SET 2 · 5–4</div>
+              <div class="watch__serve" id="wServe" title="Serving"></div>
+            </div>
+          </div>
+          <p class="hero__watchnote mono">Live doubles · one tap per point</p>
+        </div>
+      </div>
+      <a class="hero__down" href="#sports" aria-label="Scroll to features">▾</a>
+    </section>
+
+    <!-- ============ SPORT MARQUEE ============ -->
+    <section class="marquee-wrap" aria-label="Sports supported: tennis, padel, badminton, squash, pickleball">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>TENNIS · PADEL · BADMINTON · SQUASH · PICKLEBALL ·&nbsp;</span><span>TENNIS · PADEL · BADMINTON · SQUASH · PICKLEBALL ·&nbsp;</span>
+        </div>
+      </div>
+      <div class="marquee marquee--rev" aria-hidden="true">
+        <div class="marquee__track">
+          <span>PICKLEBALL · SQUASH · BADMINTON · PADEL · TENNIS ·&nbsp;</span><span>PICKLEBALL · SQUASH · BADMINTON · PADEL · TENNIS ·&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAP. SCORE. DONE. ============ -->
+    <section class="section steps-section" id="watch">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">WATCH-FIRST SCORING</p>
+          <h2 class="section__title">Tap. Score. Done.</h2>
+          <p class="section__sub">Your phone stays in the bag. The whole match happens from your wrist.</p>
+        </header>
+        <div class="steps-grid">
+          <div class="steps-sticky">
+            <div class="demo-stage" id="demoStage" data-state="1">
+              <div class="watch watch--demo" aria-hidden="true">
+                <div class="watch__crown"></div>
+                <div class="watch__btn"></div>
+                <div class="watch__screen">
+                  <div class="watch__quads">
+                    <div class="quad quad--you dq--you"><span class="quad__name">YOU</span><span class="ring"></span></div>
+                    <div class="quad quad--opp1"><span class="quad__name">LEO</span></div>
+                    <div class="quad quad--partner"><span class="quad__name">SAM</span></div>
+                    <div class="quad quad--opp2"><span class="quad__name">MIA</span></div>
+                  </div>
+                  <div class="watch__score watch__score--roll">
+                    <span class="roll"><span class="roll__list"><span>15</span><span>30</span><span>40</span><span>GAME</span></span></span>
+                    <span class="roll__static">&nbsp;–&nbsp;15</span>
+                  </div>
+                  <div class="watch__games mono">SET 1 · 3–2</div>
+                </div>
+              </div>
+              <div class="phone" aria-hidden="true">
+                <div class="phone__screen">
+                  <p class="phone__live mono"><span class="phone__dot"></span>LIVE</p>
+                  <div class="phone__row"><span class="phone__names">YOU / SAM</span><span class="mono">3 · 40</span></div>
+                  <div class="phone__row"><span class="phone__names">LEO / MIA</span><span class="mono">2 · 15</span></div>
+                  <p class="phone__hr mono">♥ 132 BPM · 412 KCAL</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="steps-list">
+            <div class="step" data-step="1">
+              <span class="step__num mono">01</span>
+              <h3>Tap the player who won</h3>
+              <p>Four zones, one tap. In doubles, you and your partner get separate credit for every point — that's the whole story later.</p>
+            </div>
+            <div class="step" data-step="2">
+              <span class="step__num mono">02</span>
+              <h3>The engine handles every rule</h3>
+              <p>Tiebreaks, golden point, side-out, rally scoring — Rallyd's scoring core gets every sport right, every time. You just play.</p>
+            </div>
+            <div class="step" data-step="3">
+              <span class="step__num mono">03</span>
+              <h3>Your phone mirrors it live</h3>
+              <p>Courtside scoreboard on the phone, scoring on the wrist — hands off, in sync. Heart rate and calories tracked automatically. Works offline; syncs when you're back.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="chips reveal" style="--i:1">
+          <li class="chip mono">♥ HEART RATE</li>
+          <li class="chip mono">🔥 CALORIES</li>
+          <li class="chip mono">📶 WORKS OFFLINE</li>
+          <li class="chip mono">⌚ ⇄ 📱 LIVE SYNC</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="section section--elev" id="stats">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">ANALYTICS</p>
+          <h2 class="section__title">The numbers don't lie.</h2>
+          <p class="section__sub">Doubles stats that know <em>who</em> won the point — not just which team. No other scorer does that.</p>
+        </header>
+        <div class="stat-grid">
+          <div class="stat-card reveal" style="--i:0">
+            <p class="stat-card__label mono">WIN RATE</p>
+            <p class="stat-card__num"><span data-count="68">68</span><span class="stat-card__unit">%</span></p>
+            <p class="stat-card__foot mono">LAST 90 DAYS</p>
+          </div>
+          <div class="stat-card reveal" style="--i:1">
+            <p class="stat-card__label mono">ACES</p>
+            <p class="stat-card__num"><span data-count="142">142</span></p>
+            <p class="stat-card__foot mono">THIS SEASON</p>
+          </div>
+          <div class="stat-card reveal" style="--i:2">
+            <p class="stat-card__label mono">STREAK</p>
+            <p class="stat-card__num"><span class="stat-card__unit">W</span><span data-count="7">7</span></p>
+            <p class="stat-card__foot mono">AND COUNTING</p>
+          </div>
+          <div class="stat-card reveal" style="--i:3">
+            <p class="stat-card__label mono">RALLYD RATING</p>
+            <p class="stat-card__num"><span data-count="1612">1612</span><span class="stat-card__arrow">↗</span></p>
+            <p class="stat-card__foot mono">PADEL · +18 THIS WEEK</p>
+          </div>
+          <figure class="stat-card stat-card--wide reveal" style="--i:4">
+            <figcaption class="stat-card__label mono">FORM · LAST 20 MATCHES</figcaption>
+            <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="Form trending upward over the last twenty matches">
+              <path class="spark__area" d="M0,62 L16,58 L32,64 L48,50 L64,54 L80,42 L96,48 L112,38 L128,44 L144,30 L160,36 L176,26 L192,32 L208,20 L224,28 L240,16 L256,22 L272,12 L288,16 L300,8 L300,80 L0,80 Z"/>
+              <path class="spark__line" pathLength="1" d="M0,62 L16,58 L32,64 L48,50 L64,54 L80,42 L96,48 L112,38 L128,44 L144,30 L160,36 L176,26 L192,32 L208,20 L224,28 L240,16 L256,22 L272,12 L288,16 L300,8"/>
+              <circle class="spark__dot" cx="300" cy="8" r="4"/>
+            </svg>
+          </figure>
+        </div>
+        <p class="section__note reveal">Every point you tap becomes serve %, break points, deciders won, head-to-heads — per sport, per partner, per opponent.</p>
+      </div>
+    </section>
+
+    <!-- ============ COMPETE ============ -->
+    <section class="section" id="compete">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">COMPETE</p>
+          <h2 class="section__title">Climb the leaderboard.</h2>
+          <p class="section__sub">Every match moves your <strong>Rallyd Rating</strong> — a Glicko-based rating, per sport. Padel you and tennis you are different players.</p>
+        </header>
+        <div class="board">
+          <div class="board__row board__row--head mono" aria-hidden="true">
+            <span>#</span><span>PLAYER</span><span>SPORT</span><span>RATING</span><span>MOVE</span>
+          </div>
+          <div class="board__row reveal" style="--i:0">
+            <span class="board__rank mono">1</span>
+            <span class="board__player"><span class="avatar" style="--av:var(--q-you)">CB</span>Carl B</span>
+            <span class="board__sport mono">PADEL</span>
+            <span class="board__rating mono">1612</span>
+            <span class="board__move board__move--up">▲ 2</span>
+          </div>
+          <div class="board__row reveal" style="--i:1">
+            <span class="board__rank mono">2</span>
+            <span class="board__player"><span class="avatar" style="--av:var(--q-opp1)">AR</span>Alex R</span>
+            <span class="board__sport mono">PADEL</span>
+            <span class="board__rating mono">1597</span>
+            <span class="board__move board__move--down">▼ 1</span>
+          </div>
+          <div class="board__row reveal" style="--i:2">
+            <span class="board__rank mono">3</span>
+            <span class="board__player"><span class="avatar" style="--av:var(--q-partner)">MK</span>Mia K</span>
+            <span class="board__sport mono">PADEL</span>
+            <span class="board__rating mono">1580</span>
+            <span class="board__move board__move--up">▲ 4</span>
+          </div>
+          <div class="board__row reveal" style="--i:3">
+            <span class="board__rank mono">4</span>
+            <span class="board__player"><span class="avatar" style="--av:var(--q-opp2)">LT</span>Leo T</span>
+            <span class="board__sport mono">PADEL</span>
+            <span class="board__rating mono">1544</span>
+            <span class="board__move board__move--flat">—</span>
+          </div>
+          <div class="board__row reveal" style="--i:4">
+            <span class="board__rank mono">5</span>
+            <span class="board__player"><span class="avatar" style="--av:var(--q-you)">SW</span>Sam W</span>
+            <span class="board__sport mono">PADEL</span>
+            <span class="board__rating mono">1521</span>
+            <span class="board__move board__move--up">▲ 1</span>
+          </div>
+        </div>
+        <ul class="compete-points reveal" style="--i:5">
+          <li><strong>Friends + global boards</strong> — beat your mates first, then the world.</li>
+          <li><strong>Per-sport ratings</strong> — Glicko-based, honest, earns trust fast.</li>
+          <li><strong>A feed worth checking</strong> — results land instantly; react to your rival's losses.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FIVE SPORTS ============ -->
+    <section class="section section--elev" id="sports">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">FIVE SPORTS, EVERY RULE</p>
+          <h2 class="section__title">Your sport, scored properly.</h2>
+          <p class="section__sub">Hover a card — every sport has its quirk, and Rallyd speaks all of them fluently.</p>
+        </header>
+        <div class="sport-grid">
+          <div class="flip reveal" style="--i:0" tabindex="0">
+            <div class="flip__inner">
+              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--q-you)"></span><h3>TENNIS</h3></div>
+              <div class="flip__face flip__back"><p class="flip__quirk">Tiebreaks done right</p><p class="flip__detail">7-point, 10-point, deciding-set — every format, automatic.</p></div>
+            </div>
+          </div>
+          <div class="flip reveal" style="--i:1" tabindex="0">
+            <div class="flip__inner">
+              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--q-partner)"></span><h3>PADEL</h3></div>
+              <div class="flip__face flip__back"><p class="flip__quirk">Golden point</p><p class="flip__detail">Deuce decided in one rally — on by default, off if you're a purist.</p></div>
+            </div>
+          </div>
+          <div class="flip reveal" style="--i:2" tabindex="0">
+            <div class="flip__inner">
+              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--q-opp1)"></span><h3>BADMINTON</h3></div>
+              <div class="flip__face flip__back"><p class="flip__quirk">Rally scoring to 21</p><p class="flip__detail">Every rally counts, win by two, capped at 30. Handled.</p></div>
+            </div>
+          </div>
+          <div class="flip reveal" style="--i:3" tabindex="0">
+            <div class="flip__inner">
+              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--q-opp2)"></span><h3>SQUASH</h3></div>
+              <div class="flip__face flip__back"><p class="flip__quirk">PARS 11</p><p class="flip__detail">Point-a-rally to 11, two clear. Traditional 9 too, if your club insists.</p></div>
+            </div>
+          </div>
+          <div class="flip reveal" style="--i:4" tabindex="0">
+            <div class="flip__inner">
+              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--accent)"></span><h3>PICKLEBALL</h3></div>
+              <div class="flip__face flip__back"><p class="flip__quirk">Side-out + two servers</p><p class="flip__detail">Server 1, server 2, only the serving side scores. Rallyd never loses track.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOUNDERS ============ -->
+    <section class="section" id="founders">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">FOUNDING MEMBERS</p>
+          <h2 class="section__title">Lock the founder price. Forever.</h2>
+        </header>
+        <div class="sheen reveal" style="--i:1">
+          <div class="sheen__inner founder-card">
+            <p class="founder-card__badge mono">1,000 FOUNDING SPOTS</p>
+            <p class="founder-card__price"><span class="founder-card__amount">£3.99</span><span class="founder-card__per">/month</span></p>
+            <p class="founder-card__locked">Locked forever · <s>£4.99</s> standard later</p>
+            <ul class="founder-card__list">
+              <li>Every sport, every stat, every leaderboard</li>
+              <li>Price never rises while you're a member</li>
+              <li>Founder badge on your profile</li>
+              <li>Free for the whole beta — pay nothing today</li>
+            </ul>
+            <a class="btn btn--primary btn--big" href="https://forms.gle/pp6Dbv9s7a9PHV718">Join the waitlist</a>
+            <p class="founder-card__scarcity mono">WHEN THE 1,000 ARE GONE, THEY'RE GONE.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BETA STRIP ============ -->
+    <section class="beta" id="beta">
+      <div class="container beta__inner reveal">
+        <h2 class="beta__title">25 testers. Real courts.</h2>
+        <p class="beta__sub">We're hand-picking 25 beta testers to score real matches on real courts and shape what ships. Want in?</p>
+        <a class="btn btn--primary btn--big" href="https://forms.gle/pp6Dbv9s7a9PHV718">Apply for the beta</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img class="nav__logo" src="assets/AppIcon-lime-1024.png" alt="" width="28" height="28">
+        <span class="nav__word">RALLYD</span>
+      </div>
+      <p class="footer__tag">Score every rally. Track every stat.</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="mailto:hello@rallyd.app">hello@rallyd.app</a>
+        <a href="#" aria-disabled="true">Privacy</a>
+        <a href="#" aria-disabled="true">Terms</a>
+      </nav>
+      <p class="footer__legal mono">© 2026 Rallyd Ltd</p>
+    </div>
+  </footer>
+</body>
+</html>
