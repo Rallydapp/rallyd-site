@@ -186,35 +186,21 @@
           <h2 class="section__title">The numbers don't lie.</h2>
           <p class="section__sub">Doubles stats that know <em>who</em> won the point — not just which team. No other scorer does that.</p>
         </header>
-        <div class="stat-grid">
-          <div class="stat-card reveal" style="--i:0">
-            <p class="stat-card__label mono">WIN RATE</p>
-            <p class="stat-card__num"><span data-count="68">68</span><span class="stat-card__unit">%</span></p>
-            <p class="stat-card__foot mono">LAST 90 DAYS</p>
+        <div class="showcase">
+          <div class="device device--tall reveal" style="--i:0">
+            <div class="device__screen">
+              <img src="assets/screens/S1-dashboard-pro-carbon.png" width="393" height="1400"
+                   alt="Rallyd stats screen: a Gold-tier Rallyd Rating of 1,542 with a rating graph, a 61% win rate over 208 matches, and serve, return and clutch breakdowns.">
+            </div>
           </div>
-          <div class="stat-card reveal" style="--i:1">
-            <p class="stat-card__label mono">ACES</p>
-            <p class="stat-card__num"><span data-count="142">142</span></p>
-            <p class="stat-card__foot mono">THIS SEASON</p>
+          <div class="showcase__copy reveal" style="--i:1">
+            <p>Real doubles analytics — serve %, return, break points, and clutch performance on the big points, all tied to a Glicko-based <strong>Rallyd Rating</strong> per sport. This is the actual dashboard, not a mock-up.</p>
+            <div class="showcase__stats">
+              <div class="showcase__stat"><b>1,542</b><span>RALLYD RATING · GOLD</span></div>
+              <div class="showcase__stat"><b>64%</b><span>SERVE PTS WON</span></div>
+              <div class="showcase__stat"><b>52%</b><span>CLUTCH · BIG POINTS</span></div>
+            </div>
           </div>
-          <div class="stat-card reveal" style="--i:2">
-            <p class="stat-card__label mono">STREAK</p>
-            <p class="stat-card__num"><span class="stat-card__unit">W</span><span data-count="7">7</span></p>
-            <p class="stat-card__foot mono">AND COUNTING</p>
-          </div>
-          <div class="stat-card reveal" style="--i:3">
-            <p class="stat-card__label mono">RALLYD RATING</p>
-            <p class="stat-card__num"><span data-count="1612">1612</span><span class="stat-card__arrow">↗</span></p>
-            <p class="stat-card__foot mono">PADEL · +18 THIS WEEK</p>
-          </div>
-          <figure class="stat-card stat-card--wide reveal" style="--i:4">
-            <figcaption class="stat-card__label mono">FORM · LAST 20 MATCHES</figcaption>
-            <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label="Form trending upward over the last twenty matches">
-              <path class="spark__area" d="M0,62 L16,58 L32,64 L48,50 L64,54 L80,42 L96,48 L112,38 L128,44 L144,30 L160,36 L176,26 L192,32 L208,20 L224,28 L240,16 L256,22 L272,12 L288,16 L300,8 L300,80 L0,80 Z"/>
-              <path class="spark__line" pathLength="1" d="M0,62 L16,58 L32,64 L48,50 L64,54 L80,42 L96,48 L112,38 L128,44 L144,30 L160,36 L176,26 L192,32 L208,20 L224,28 L240,16 L256,22 L272,12 L288,16 L300,8"/>
-              <circle class="spark__dot" cx="300" cy="8" r="4"/>
-            </svg>
-          </figure>
         </div>
         <p class="section__note reveal">Every point you tap becomes serve %, break points, deciders won, head-to-heads — per sport, per partner, per opponent.</p>
       </div>
@@ -228,44 +214,10 @@
           <h2 class="section__title">Climb the leaderboard.</h2>
           <p class="section__sub">Every match moves your <strong>Rallyd Rating</strong> — a Glicko-based rating, per sport. Padel you and tennis you are different players.</p>
         </header>
-        <div class="board">
-          <div class="board__row board__row--head mono" aria-hidden="true">
-            <span>#</span><span>PLAYER</span><span>SPORT</span><span>RATING</span><span>MOVE</span>
-          </div>
-          <div class="board__row reveal" style="--i:0">
-            <span class="board__rank mono">1</span>
-            <span class="board__player"><span class="avatar" style="--av:var(--q-you)">CB</span>Carl B</span>
-            <span class="board__sport mono">PADEL</span>
-            <span class="board__rating mono">1612</span>
-            <span class="board__move board__move--up">▲ 2</span>
-          </div>
-          <div class="board__row reveal" style="--i:1">
-            <span class="board__rank mono">2</span>
-            <span class="board__player"><span class="avatar" style="--av:var(--q-opp1)">AR</span>Alex R</span>
-            <span class="board__sport mono">PADEL</span>
-            <span class="board__rating mono">1597</span>
-            <span class="board__move board__move--down">▼ 1</span>
-          </div>
-          <div class="board__row reveal" style="--i:2">
-            <span class="board__rank mono">3</span>
-            <span class="board__player"><span class="avatar" style="--av:var(--q-partner)">MK</span>Mia K</span>
-            <span class="board__sport mono">PADEL</span>
-            <span class="board__rating mono">1580</span>
-            <span class="board__move board__move--up">▲ 4</span>
-          </div>
-          <div class="board__row reveal" style="--i:3">
-            <span class="board__rank mono">4</span>
-            <span class="board__player"><span class="avatar" style="--av:var(--q-opp2)">LT</span>Leo T</span>
-            <span class="board__sport mono">PADEL</span>
-            <span class="board__rating mono">1544</span>
-            <span class="board__move board__move--flat">—</span>
-          </div>
-          <div class="board__row reveal" style="--i:4">
-            <span class="board__rank mono">5</span>
-            <span class="board__player"><span class="avatar" style="--av:var(--q-you)">SW</span>Sam W</span>
-            <span class="board__sport mono">PADEL</span>
-            <span class="board__rating mono">1521</span>
-            <span class="board__move board__move--up">▲ 1</span>
+        <div class="device device--tall reveal" style="--i:0">
+          <div class="device__screen">
+            <img src="assets/screens/L4-rating-board-carbon.png" width="393" height="852"
+                 alt="Rallyd leaderboard: a friends board for padel with a podium — you sit top on 1,542, Gold tier — above a ranked list of rivals with their ratings.">
           </div>
         </div>
         <ul class="compete-points reveal" style="--i:5">
@@ -273,6 +225,31 @@
           <li><strong>Per-sport ratings</strong> — Glicko-based, honest, earns trust fast.</li>
           <li><strong>A feed worth checking</strong> — results land instantly; react to your rival's losses.</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ ONE APP, THREE LOOKS ============ -->
+    <section class="section" id="themes">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">MAKE IT YOURS</p>
+          <h2 class="section__title">One app, three looks.</h2>
+          <p class="section__sub">Carbon, Plasma or Clay — switch the whole app's theme in a tap. Try the dots up top; the site changes with it.</p>
+        </header>
+        <div class="theme-trio">
+          <figure class="device device--tall reveal" style="--i:0">
+            <div class="device__screen"><img src="assets/screens/F1-feed-carbon.png" width="393" height="1400" alt="Rallyd feed in the Carbon theme — dark with lime accents — showing recent match results and a win-streak milestone."></div>
+            <figcaption>CARBON</figcaption>
+          </figure>
+          <figure class="device device--tall reveal" style="--i:1">
+            <div class="device__screen"><img src="assets/screens/F6-feed-plasma.png" width="393" height="1400" alt="The same Rallyd feed in the Plasma theme — dark with pink accents."></div>
+            <figcaption>PLASMA</figcaption>
+          </figure>
+          <figure class="device device--tall reveal" style="--i:2">
+            <div class="device__screen"><img src="assets/screens/S7-dashboard-clay.png" width="393" height="1400" alt="The Rallyd stats dashboard in the Clay theme — light and warm with terracotta accents."></div>
+            <figcaption>CLAY</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
