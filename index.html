@@ -18,9 +18,6 @@
     try{var t=localStorage.getItem('rallyd-theme');if(t==='plasma'||t==='clay'||t==='carbon'){document.documentElement.dataset.theme=t}}catch(e){}
     document.documentElement.classList.add('js');
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Geist:wght@500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/site.js" defer></script>
 </head>
@@ -75,6 +72,7 @@
             <a class="btn btn--primary" href="https://forms.gle/pp6Dbv9s7a9PHV718">Join the beta — it's free</a>
             <a class="btn btn--ghost" href="#watch">See how it works</a>
           </div>
+          <p class="hero__soon mono"><strong>COMING SOON</strong> TO THE APP STORE</p>
         </div>
         <div class="hero__watch" aria-label="Apple Watch showing a live Rallyd doubles match">
           <div class="watch" id="heroWatch">
@@ -146,7 +144,7 @@
                   <p class="phone__live mono"><span class="phone__dot"></span>LIVE</p>
                   <div class="phone__row"><span class="phone__names">YOU / SAM</span><span class="mono">3 · 40</span></div>
                   <div class="phone__row"><span class="phone__names">LEO / MIA</span><span class="mono">2 · 15</span></div>
-                  <p class="phone__hr mono">♥ 132 BPM · 412 KCAL</p>
+                  <p class="phone__hr mono">MIRRORED FROM YOUR WATCH</p>
                 </div>
               </div>
             </div>
@@ -165,7 +163,7 @@
             <div class="step" data-step="3">
               <span class="step__num mono">03</span>
               <h3>Your phone mirrors it live</h3>
-              <p>Courtside scoreboard on the phone, scoring on the wrist — hands off, in sync. Heart rate and calories tracked automatically. Works offline; syncs when you're back.</p>
+              <p>Courtside scoreboard on the phone, scoring on the wrist — hands off, in sync. Heart rate and calories are tracked on your wrist and saved with the match. Works offline; syncs when you're back.</p>
             </div>
           </div>
         </div>
@@ -259,37 +257,37 @@
         <header class="section__head reveal">
           <p class="section__kicker mono">FIVE SPORTS, EVERY RULE</p>
           <h2 class="section__title">Your sport, scored properly.</h2>
-          <p class="section__sub">Hover a card — every sport has its quirk, and Rallyd speaks all of them fluently.</p>
+          <p class="section__sub">Tap a card — every sport has its quirk, and Rallyd speaks all of them fluently.</p>
         </header>
         <div class="sport-grid">
           <div class="flip reveal" style="--i:0" tabindex="0">
             <div class="flip__inner">
-              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--q-you)"></span><h3>TENNIS</h3></div>
-              <div class="flip__face flip__back"><p class="flip__quirk">Tiebreaks done right</p><p class="flip__detail">7-point, 10-point, deciding-set — every format, automatic.</p></div>
+              <div class="flip__face flip__front"><span class="flip__mono" style="--dot:var(--q-you)" aria-hidden="true">Tn</span><h3>TENNIS</h3></div>
+              <div class="flip__face flip__back"><p class="flip__quirk">Tiebreaks done right</p><p class="flip__detail">Seven-point tiebreaks, deciding sets, best of 3 or 5 — automatic.</p></div>
             </div>
           </div>
           <div class="flip reveal" style="--i:1" tabindex="0">
             <div class="flip__inner">
-              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--q-partner)"></span><h3>PADEL</h3></div>
-              <div class="flip__face flip__back"><p class="flip__quirk">Golden point</p><p class="flip__detail">Deuce decided in one rally — on by default, off if you're a purist.</p></div>
+              <div class="flip__face flip__front"><span class="flip__mono" style="--dot:var(--q-partner)" aria-hidden="true">Pd</span><h3>PADEL</h3></div>
+              <div class="flip__face flip__back"><p class="flip__quirk">Golden point</p><p class="flip__detail">Deuce in one rally — on by default. Advantage or star point if your club insists.</p></div>
             </div>
           </div>
           <div class="flip reveal" style="--i:2" tabindex="0">
             <div class="flip__inner">
-              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--q-opp1)"></span><h3>BADMINTON</h3></div>
+              <div class="flip__face flip__front"><span class="flip__mono" style="--dot:var(--q-opp1)" aria-hidden="true">Bd</span><h3>BADMINTON</h3></div>
               <div class="flip__face flip__back"><p class="flip__quirk">Rally scoring to 21</p><p class="flip__detail">Every rally counts, win by two, capped at 30. Handled.</p></div>
             </div>
           </div>
           <div class="flip reveal" style="--i:3" tabindex="0">
             <div class="flip__inner">
-              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--q-opp2)"></span><h3>SQUASH</h3></div>
-              <div class="flip__face flip__back"><p class="flip__quirk">PARS 11</p><p class="flip__detail">Point-a-rally to 11, two clear. Traditional 9 too, if your club insists.</p></div>
+              <div class="flip__face flip__front"><span class="flip__mono" style="--dot:var(--q-opp2)" aria-hidden="true">Sq</span><h3>SQUASH</h3></div>
+              <div class="flip__face flip__back"><p class="flip__quirk">PARS 11</p><p class="flip__detail">Point-a-rally to 11, two clear, best of 3 or 5. Never miscounted.</p></div>
             </div>
           </div>
           <div class="flip reveal" style="--i:4" tabindex="0">
             <div class="flip__inner">
-              <div class="flip__face flip__front"><span class="flip__dot" style="--dot:var(--accent)"></span><h3>PICKLEBALL</h3></div>
-              <div class="flip__face flip__back"><p class="flip__quirk">Side-out + two servers</p><p class="flip__detail">Server 1, server 2, only the serving side scores. Rallyd never loses track.</p></div>
+              <div class="flip__face flip__front"><span class="flip__mono" style="--dot:var(--accent)" aria-hidden="true">Pk</span><h3>PICKLEBALL</h3></div>
+              <div class="flip__face flip__back"><p class="flip__quirk">Side-out + two servers</p><p class="flip__detail">Server 1, server 2, only the serving side scores — or rally scoring. Rallyd never loses track.</p></div>
             </div>
           </div>
         </div>

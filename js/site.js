@@ -39,6 +39,8 @@
   var nav = document.getElementById('nav');
   var orb1 = document.querySelector('.orb--1');
   var orb2 = document.querySelector('.orb--2');
+  var stepsSection = document.getElementById('watch');
+  var demoStageEl = document.getElementById('demoStage');
   var scrollScheduled = false;
 
   function onScrollFrame() {
@@ -48,6 +50,20 @@
     if (!reducedMotion() && y < window.innerHeight * 1.6) {
       if (orb1) orb1.style.transform = 'translateY(' + (y * -0.08).toFixed(1) + 'px)';
       if (orb2) orb2.style.transform = 'translateY(' + (y * 0.05).toFixed(1) + 'px)';
+    }
+    // Geometry-driven score: numerals swell as you scroll through the steps,
+    // like the app's scoring screen where the score fills the space it's given.
+    if (!reducedMotion() && stepsSection && demoStageEl) {
+      var rect = stepsSection.getBoundingClientRect();
+      var span = rect.height - window.innerHeight;
+      if (span > 0 && rect.top <= 0 && rect.bottom >= window.innerHeight) {
+        var p = Math.min(1, Math.max(0, -rect.top / span));
+        demoStageEl.style.setProperty('--score-grow', (1 + p * 0.2).toFixed(3));
+      } else if (rect.top > 0) {
+        demoStageEl.style.setProperty('--score-grow', '1');
+      } else if (rect.bottom < window.innerHeight) {
+        demoStageEl.style.setProperty('--score-grow', '1.2');
+      }
     }
   }
   window.addEventListener('scroll', function () {
