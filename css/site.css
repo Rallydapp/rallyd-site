@@ -179,11 +179,14 @@ section { scroll-margin-top: 78px; }
 .nav__links a:hover { color: var(--accent-fg); }
 .nav__right { display: flex; align-items: center; gap: 16px; }
 
-.theme-dots { display: flex; gap: 8px; align-items: center; }
+.theme-dots { display: flex; gap: 16px; align-items: center; }
 .theme-dot {
+  position: relative;
   width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent;
   cursor: pointer; padding: 0; transition: transform 0.15s ease, border-color 0.15s ease;
 }
+/* Invisible hit-area extension: 16px visual dot, 32px tap target (WCAG 2.5.8). */
+.theme-dot::after { content: ""; position: absolute; inset: -8px; }
 .theme-dot--carbon { background: #7CFC00; }
 .theme-dot--plasma { background: #FF3D8C; }
 .theme-dot--clay { background: #C4582D; }

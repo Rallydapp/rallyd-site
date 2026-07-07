@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <script>
     try{var t=localStorage.getItem('rallyd-theme');if(t==='plasma'||t==='clay'||t==='carbon'){document.documentElement.dataset.theme=t}}catch(e){}
+    (function(){var m={carbon:'#0A0A0A',plasma:'#0A0612',clay:'#F1EAE0'};var el=document.querySelector('meta[name="theme-color"]');if(el){el.setAttribute('content',m[document.documentElement.dataset.theme]||m.carbon)}})();
     document.documentElement.classList.add('js');
   </script>
   <link rel="stylesheet" href="css/site.css">
@@ -31,18 +32,18 @@
 <body id="top">
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="nav__brand" href="/" aria-label="Rallyd — home">
+      <a class="nav__brand" href="index.html" aria-label="Rallyd — home">
         <img class="nav__logo" src="assets/AppIcon-lime-1024.png" alt="Rallyd logo" width="34" height="34">
         <span class="nav__word">RALLYD</span>
       </a>
       <div class="nav__right">
-        <a class="btn btn--pill" href="/">Back to site</a>
+        <a class="btn btn--pill" href="index.html">Back to site</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="legal">
-    <a class="back" href="/">&larr; rallyd.app</a>
+    <a class="back" href="index.html">&larr; rallyd.app</a>
     <h1>Privacy Policy</h1>
     <p class="updated">Last updated 8 July 2026</p>
 
@@ -51,8 +52,8 @@
     <h2>What we collect</h2>
     <ul>
       <li><strong>Account details</strong> — when you sign in with Apple or Google we receive your email address and a unique account identifier. You choose a display name and username, and can add an optional profile photo.</li>
-      <li><strong>Content you create</strong> — matches you score (scores, the players involved, date, duration and any notes), plus social activity such as follows, reactions, comments, achievements, ratings and any groups, leagues or tournaments you take part in.</li>
-      <li><strong>Health &amp; fitness (Apple Watch)</strong> — if you score on your Apple Watch, the watch records the match as a workout and reads your heart rate and active calories from HealthKit, alongside step and swing counts from the watch's motion sensors. When the match ends, <strong>summary figures only</strong> — average and peak heart rate, active calories, swing count and steps, plus the same for a tracked warm-up — are saved with that match in our database. Raw sensor and HealthKit samples stay on your devices; the workout itself is saved to Apple Health under your control. This data is collected only during a warm-up or match, is never used for advertising, and HealthKit data is handled in line with Apple's requirements.</li>
+      <li><strong>Content you create</strong> — matches you score (scores, the players involved, date and duration), plus social activity such as follows, reactions, comments, achievements, ratings and any groups, leagues or tournaments you take part in.</li>
+      <li><strong>Health &amp; fitness (Apple Watch)</strong> — if you score on your Apple Watch, the watch records the match as a workout and reads your heart rate and active calories from HealthKit, alongside step and swing counts from the watch's motion sensors. When the match ends, <strong>summary figures only</strong> — average and peak heart rate, active calories, swing count and steps, plus duration, swing count and average heart rate for a tracked warm-up — are saved with that match in our database. Raw sensor and HealthKit samples stay on your devices; the workout itself is saved to Apple Health under your control. This data is collected only during a warm-up or match, is never used for advertising, and HealthKit data is handled in line with Apple's requirements.</li>
       <li><strong>Diagnostics</strong> — crash reports and basic performance and device information via Firebase Crashlytics and Firebase Performance Monitoring, so we can find and fix problems.</li>
     </ul>
 
